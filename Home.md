@@ -9,6 +9,8 @@ You will get this bounding box (highlighted below) in the Readme file contained 
 
 ![Bounding Box Coordinates](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.57.09+PM.png)
 
+## Limitations
+The game engine itself limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data. 
 
 # Using the Mod
 To start using the mod, with your bounding box coordinates in hand, start Cities Skylines and click on the Tools menu option
@@ -35,6 +37,3 @@ Once the height map has loaded, you should see the entire map update with the he
 Once all of the segments have been placed, you can save the map and start using it in game immediately, or you can refine the terrain and placement of road segments to suit your needs.
 
 The placement of roads and intersections is not perfect and you will most likely need to modify the imported objects.
-
-## Limitations
-The game engine itself limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data. 
