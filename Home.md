@@ -28,10 +28,10 @@ You should see a new icon (highlighted in green) in the map editor toolbar, it l
 Clicking the icon will bring up the OSM Import mod window, you will want to paste you bounding box coordinates into the field labeled "Bounding Box". Now you're ready to use the mod.
 ![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.01.32+PM.png)
 
-If you haven't already loaded your height map, you can do this now using the built in height map import tool, or the mod can do it automatically for you based on the bounding box. Just click the button labeled "Load From terrain.party".
+If you haven't already loaded your height map, you can do this now using the built in height map import tool, or the mod can do it automatically for you based on the bounding box. Just click the button labeled **"Load From terrain.party"**.
 ![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.02.01+PM.png)
 
-Once the height map has loaded, you should see the entire map update with the height data. Next you must click the button labeled "Load From overpass-api.de/". This will start the download of the map data from OSM. This can take a little while depending on the number of roads and features of the map. Once the data has downloaded, click the button labeled "Make Roads" and the mod will then start to place the road segments onto the map. 
+Once the height map has loaded, you should see the entire map update with the height data. Next you must click the button labeled **"Load From overpass-api.de/"**. This will start the download of the map data from OSM. This can take a little while depending on the number of roads and features of the map. Once the data has downloaded, click the button labeled **"Make Roads"** and the mod will then start to place the road segments onto the map. 
 ![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.02.08+PM.png)
 This can take a while as there are a number of calculations that go into placing each segment.
 
