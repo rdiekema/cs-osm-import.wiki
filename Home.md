@@ -11,8 +11,7 @@ You will get this bounding box (highlighted below) in the Readme file contained 
 
 
 # Using the Mod
-## Limitations
-The game engine itself limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data. 
+*The game engine limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data.*
 
 To start using the mod, with your bounding box coordinates in hand, start Cities Skylines and click on the Tools menu option
 ![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+11.59.35+AM.png)
