@@ -1,7 +1,7 @@
 Welcome to the cs-osm-import wiki!
 
 # Bounding Box
-The most important piece of information to have when using this plugin is the bounding box of the area you'd like to replicate in the game.
+The most important piece of information to have when using this mod is the bounding box of the area you'd like to replicate in the game.
 
 The bounding box consists of two coordinate pairs and represents the lower left point and the upper right point of an imaginary box that surrounds the area of interest on a map.
 
@@ -34,4 +34,7 @@ Once the height map has loaded, you should see the entire map update with the he
 
 Once all of the segments have been placed, you can save the map and start using it in game immediately, or you can refine the terrain and placement of road segments to suit your needs.
 
-The placement of roads and intersections is not perfect and you will most likely need to modify the imported objects. 
+The placement of roads and intersections is not perfect and you will most likely need to modify the imported objects.
+
+## Limitations
+The game engine itself limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data. 
