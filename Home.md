@@ -19,19 +19,22 @@ You will get this bounding box (highlighted below) in the Readme file contained 
 
 ### ArcGIS API
 
-The new source of USGS Data is provided through an ArcGIS API. There are many formats and options available
+The new source of USGS/NOAA Data is provided through an ArcGIS API. There are many formats and options available
 but the on that work with Cities:Skylines out of the box is the `Signed 8-bit PNG` format. The previous dataset
 only offered `Unsigned 8-bit PNG` which did not have any terrain data below sealevel (`elevation < 0`) since all height
 has to be express as a positive integer. With this new dataset and a `Signed 8-bit PNG` format, it's now possible to
 get terrain below sealevel as a negative integer. You will now have realistic underwater features, including bays, tidal rivers, 
-channels, etc.
+channels, etc. This is only available in certain coastal areas of the US at the present time, but it represents the most complete
+dataset.
 
-[USGS Digital Elevation Model](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_tiles_mosaic/ImageServer/exportImage)
+[Digital Elevation Model (US Only)](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_tiles_mosaic/ImageServer/exportImage)
 
-This link will take you to the image export page, and this is where you will refine your bounding box. The coordinates that you get from
-Terrain.party do not map directly onto the mosaic tiles in this dataset. When you enter your bounding box and make the request, you preview
-the result by changing the format to `HTML`. If it adjusts the bounding box to which corresponds to the mosaic tiles, use this new value
-when making your roads, it will make the road making process cleaner as the GIS data will be much closer to real world.
+If you are outside the US, or your region in the US is not mapped in the above dataset, you can use the global dataset:
+[Global Digita Elevation Model](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage)
+
+The coordinates that you get from Terrain.party do not map directly onto the mosaic tiles in this dataset. When you enter your bounding box and 
+make the request, you can preview the result by changing the format to `HTML`. If it adjusts the bounding box to better correspond to the mosaic 
+tiles, use this new value when making your roads, it will make the road making process cleaner as the GIS data will line up better.
 
 ### Export
 You'll need to fill in your bounding box below and set all of the options with a red arrow to the pictured values. You can change the format
