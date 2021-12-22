@@ -13,28 +13,136 @@ You will get this bounding box (highlighted below) in the Readme file contained 
 # Using the Mod
 *The game engine limits the number of road segments to 32767. If the mapping data you're attempting to import exceeds this limit, no additional road segments will be placed from the data.*
 
-To start using the mod, with your bounding box coordinates in hand, start Cities Skylines and click on the Tools menu option
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+11.59.35+AM.png)
+# Height Map
+
+## Getting DEM Data
+
+### ArcGIS API
+
+The new source of USGS Data is provided through an ArcGIS API. There are many formats and options available
+but the on that work with Cities:Skylines out of the box is the `Signed 8-bit PNG` format. The previous dataset
+only offered `Unsigned 8-bit PNG` which did not have any terrain data below sealevel (`elevation < 0`) since all height
+has to be express as a positive integer. With this new dataset and a `Signed 8-bit PNG` format, it's now possible to
+get terrain below sealevel as a negative integer. You will now have realistic underwater features, including bays, tidal rivers, 
+channels, etc.
+
+[USGS Digital Elevation Model](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_tiles_mosaic/ImageServer/exportImage)
+
+This link will take you to the image export page, and this is where you will refine your bounding box. The coordinates that you get from
+Terrain.party do not map directly onto the mosaic tiles in this dataset. When you enter your bounding box and make the request, you preview
+the result by changing the format to `HTML`. If it adjusts the bounding box to which corresponds to the mosaic tiles, use this new value
+when making your roads, it will make the road making process cleaner as the GIS data will be much closer to real world.
+
+### Export
+You'll need to fill in your bounding box below and set all of the options with a red arrow to the pictured values. You can change the format
+to `HTML` in order to preview the image first.
+
+![](https://osm-import.s3.amazonaws.com/v2/dem-creation/DEM+Step+2-5.png)
+
+### Download Image
+
+Once you click on the `Export Image (GET)` button, you will download the image data in your browser. Right click on the image and hit Save As,
+and place it in your height map folder.
+
+![](https://osm-import.s3.amazonaws.com/v2/dem-creation/DEM+Step+6.png)
+![](https://osm-import.s3.amazonaws.com/v2/dem-creation/DEM+Step+6-2.png)
+
+### Image Manipulation
+
+You may want to further refine your height map in order to boost or flatten the elevation changes. You can do this by slightly changing the
+brightness of the image as well as the contrast in order to magnify the difference between elevation intervals. This can improve the definition
+and make for a sharper transition from land to water in shallow coastal areas. Save this new height map in your height map folder along with the
+original so that you can compare them in game to see what gives you the best result.
+
+![](https://osm-import.s3.amazonaws.com/v2/dem-creation/DEM+Step+7-4.png)
+
+# Making Roads In Game
+To start using the mod, with your bounding box coordinates in hand, start Cities Skylines and click on the Editors menu option
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(1).jpg)
 
 Select the New option underneath the Map Editor
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+11.59.39+AM.png)
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(2).jpg)
 
 Choose a map style
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+11.59.49+AM.png)
 
-You should see a new icon (highlighted in green) in the map editor toolbar, it looks exactly like the road tool icon but sits next to the map settings icon.
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.00.40+PM.png)
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(3).jpg)
 
-Clicking the icon will bring up the OSM Import mod window, you will want to paste you bounding box coordinates into the field labeled **"Bounding Box"**. Now you're ready to use the mod.
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.01.32+PM.png)
+Import your height map first, as all road placement is depedent on the surface elevation beneath it. That includes water as well.
 
-If you haven't already loaded your height map, you can do this now using the built in height map import tool, or the mod can do it automatically for you based on the bounding box. Just click the button labeled **"Load From terrain.party"**.
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.02.01+PM.png)
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(4).jpg)
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(5).jpg)
 
-Once the height map has loaded, you should see the entire map update with the height data. Next you must click the button labeled **"Load From overpass-api.de/"**. This will start the download of the map data from OSM. This can take a little while depending on the number of roads and features of the map. Once the data has downloaded, click the button labeled **"Make Roads"** and the mod will then start to place the road segments onto the map. 
-![](https://s3.amazonaws.com/osm-import/Screen+Shot+2016-10-01+at+12.02.08+PM.png)
-This can take a while as there are a number of calculations that go into placing each segment.
+Once you have your height map imported you'll notice the terain detail is fairly fine, but there is jaggedness between each elevation level. This
+is due to the underlying data resolution and in some areas this may not be a big deal, but generally to make the map more friendly to Cities:Skylines
+engine, you'll want to smooth the terrain slightly.
 
-Once all of the segments have been placed, you can save the map and start using it in game immediately, or you can refine the terrain and placement of road segments to suit your needs.
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(6).jpg)
 
-The placement of roads and intersections is not perfect and you will most likely need to modify the imported objects.
+Open the terrain tools and choose soften
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(7).jpg)
+
+I generally go with the largest brush size with a strength of about `.20`, this is a good balance between retaining detail, but smoothing enough
+that road placement and overall appearance does not look out of place compared to the stock maps. I try to not brush the coastline too much as 
+that can cause finer detail to be lost or end up under water. Things like wharves, jettys, and docks will just turn into sandy blobs.
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(8).jpg)
+
+Once you're happy with your height map and terrain detail, it's time to set your sealevel. This is a **critical** step for coastal areas, as road placement depends directly
+on the height of the surface beneath it including water. 
+
+Without water your bridges will look like this:
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(10).jpg)
+
+You'll want to set your sealevel height as closely to the limit as possible without inundating low lying areas that are not flooded in the real world.
+This will give you sandy terrain where you're likely to have mudflats or sand beaches in reality. You can set the sea level more accurately by typing in
+a value in the textbox above the slider. If you are in an area that is not coastal and you have rivers, you should place water sources  to fill in the river
+basin if it is not filled by raising the sea level.
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(13).jpg)
+
+You should now have a map that's ready for road placement.
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(17).jpg)
+
+Locate the road icon to the righthand side in your toolbar, this will launch the OSM Import window. I would recommend leaving the default for types
+of roads to place. Pedestrian paths can make things pretty messy, but the functionality has been left in if you want to use it. Otherwise the default
+settings should yield a pretty accurate result, but you can tweak scale and tolerance if you need it. The tiles to boundary setting is set to 2.5 for
+standard 5x5 games, this mod has not been tested with other mods that extend that to 9x9.
+
+Paste in your bounding box coordinates in the `Bounding Box` text field and click `Load From OpenStreetMap`. Once you see the `OSM Data Loaded Successfully`
+message, you can click on the `Make Roads` button.
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(18).jpg)
+
+It will take some time depending on the speed of your machine. It's quite hard on the sim/game loop to place this many network segments all in one go.
+On a Ryzen 5900X and a Radeon 6800XT, FPS drops a little and CPU usage spikes, but to place about 14,000 segments take about 3 minutes.
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(19).jpg)
+
+Once all the road segments have been placed and the game engine has caught up and is displaying them, you can now see all of your roads rendered, and
+you can start cleaning things up. 
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(20).jpg)
+
+Enjoy!
+
+![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(22).jpg)
+
+# Addendum
+
+This mod does **not** aim for 100% real world accuracy. When it comes to things like intersections where you have many segments joining in the same 
+area, you will need to clean up roads. Some real world roads are just kind of messed up to begin with, and when placed in game, continue to be
+messed up. Your best course of action is to just use the map editor to bulldoze those sections and recreate them once you're in game.
+
+You will need to make or complete highway and rail connections to the outside world and otherwise prepare your map to be fully usable in game.
+
+The goal of this mod is to provide a **starting point** for modeling a real world city with reasonably accurate roads mapped onto real
+terrain. It's not perfect and probably never will be.
+
+If you find the scale of the heightmap or road placement to be too small, you can play around with the scale factor in the settings before placing
+roads, this is a percentage based scaling factor and I make no guarantees that it will provide a usable result. You would also need to scale the
+underlying heightmap in proportion to the road scaling factor, but these two values may not directly relate to one another, you'll need to experiment.
