@@ -21,9 +21,9 @@ You will get this bounding box (highlighted below) in the Readme file contained 
 
 The new source of USGS/NOAA Data is provided through an ArcGIS API. There are many formats and options available
 but the on that work with Cities:Skylines out of the box is the `Signed 8-bit PNG` format. The previous dataset
-only offered `Unsigned 8-bit PNG` which did not have any terrain data below sealevel (`elevation < 0`) since all height
+only offered `Unsigned 8-bit PNG` which did not have any terrain data below sea level (`elevation < 0`) since all height
 has to be express as a positive integer. With this new dataset and a `Signed 8-bit PNG` format, it's now possible to
-get terrain below sealevel as a negative integer. You will now have realistic underwater features, including bays, tidal rivers, 
+get terrain below sea level as a negative integer. You will now have realistic underwater features, including bays, tidal rivers, 
 channels, etc. This is only available in certain coastal areas of the US at the present time, but it represents the most complete
 dataset.
 
@@ -72,12 +72,12 @@ Choose a map style
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(3).jpg)
 
-Import your height map first, as all road placement is depedent on the surface elevation beneath it. That includes water as well.
+Import your height map first, as all road placement is dependent on the surface elevation beneath it. That includes water as well.
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(4).jpg)
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(5).jpg)
 
-Once you have your height map imported you'll notice the terain detail is fairly fine, but there is jaggedness between each elevation level. This
+Once you have your height map imported you'll notice the terrain detail is fairly fine, but there is jaggedness between each elevation level. This
 is due to the underlying data resolution and in some areas this may not be a big deal, but generally to make the map more friendly to Cities:Skylines
 engine, you'll want to smooth the terrain slightly.
 
@@ -93,14 +93,14 @@ that can cause finer detail to be lost or end up under water. Things like wharve
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(8).jpg)
 
-Once you're happy with your height map and terrain detail, it's time to set your sealevel. This is a **critical** step for coastal areas, as road placement depends directly
+Once you're happy with your height map and terrain detail, it's time to set your sea level. This is a **critical** step for coastal areas, as road placement depends directly
 on the height of the surface beneath it including water. 
 
 Without water your bridges will look like this:
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(10).jpg)
 
-You'll want to set your sealevel height as closely to the limit as possible without inundating low lying areas that are not flooded in the real world.
+You'll want to set your sea level height as closely to the limit as possible without inundating low lying areas that are not flooded in the real world.
 This will give you sandy terrain where you're likely to have mudflats or sand beaches in reality. You can set the sea level more accurately by typing in
 a value in the textbox above the slider. If you are in an area that is not coastal and you have rivers, you should place water sources  to fill in the river
 basin if it is not filled by raising the sea level.
@@ -111,7 +111,7 @@ You should now have a map that's ready for road placement.
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(17).jpg)
 
-Locate the road icon to the righthand side in your toolbar, this will launch the OSM Import window. I would recommend leaving the default for types
+Locate the road icon to the right-hand side in your toolbar, this will launch the OSM Import window. I would recommend leaving the default for types
 of roads to place. Pedestrian paths can make things pretty messy, but the functionality has been left in if you want to use it. Otherwise the default
 settings should yield a pretty accurate result, but you can tweak scale and tolerance if you need it. The tiles to boundary setting is set to 2.5 for
 standard 5x5 games, this mod has not been tested with other mods that extend that to 9x9.
@@ -122,7 +122,7 @@ message, you can click on the `Make Roads` button.
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(18).jpg)
 
 It will take some time depending on the speed of your machine. It's quite hard on the sim/game loop to place this many network segments all in one go.
-On a Ryzen 5900X and a Radeon 6800XT, FPS drops a little and CPU usage spikes, but to place about 14,000 segments take about 3 minutes.
+On a Ryzen 9 5900X and a Radeon 6800XT, FPS drops a little and CPU usage spikes, but to place about 14,000 segments take about 3 minutes.
 
 ![](https://osm-import.s3.amazonaws.com/v2/osm_in_game+(19).jpg)
 
@@ -146,6 +146,6 @@ You will need to make or complete highway and rail connections to the outside wo
 The goal of this mod is to provide a **starting point** for modeling a real world city with reasonably accurate roads mapped onto real
 terrain. It's not perfect and probably never will be.
 
-If you find the scale of the heightmap or road placement to be too small, you can play around with the scale factor in the settings before placing
+If you find the scale of the height map or road placement to be too small, you can play around with the scale factor in the settings before placing
 roads, this is a percentage based scaling factor and I make no guarantees that it will provide a usable result. You would also need to scale the
-underlying heightmap in proportion to the road scaling factor, but these two values may not directly relate to one another, you'll need to experiment.
+underlying height map in proportion to the road scaling factor, but these two values may not directly relate to one another, you'll need to experiment.
