@@ -57,7 +57,9 @@ and place it in your height map folder.
 You may want to further refine your height map in order to boost or flatten the elevation changes. You can do this by slightly changing the
 brightness of the image as well as the contrast in order to magnify the difference between elevation intervals. This can improve the definition
 and make for a sharper transition from land to water in shallow coastal areas. Save this new height map in your height map folder along with the
-original so that you can compare them in game to see what gives you the best result.
+original so that you can compare them in game to see what gives you the best result. It doesn't take much adjustment to really alter the terrain, so make small adjustments until you're familiar with its impact. You may also apply other image filters in something like Gimp or Photoshop, like a blur filter to better blend the data to reduce the amount of smoothing you need to do manually in the map editor.
+
+
 
 ![](https://osm-import.s3.amazonaws.com/v2/dem-creation/DEM+Step+7-4.png)
 
